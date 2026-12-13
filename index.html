@@ -147,8 +147,13 @@ tr.tot td{background:#F3EBDD;font-weight:800}
 /* creatives */
 .cre{display:flex;flex-direction:column;gap:12px}
 .cre .top{display:flex;justify-content:space-between;align-items:center}
-.thumb{height:110px;border-radius:16px;display:flex;align-items:flex-end;padding:12px;color:#fff;font:400 24px var(--serif);position:relative;overflow:hidden}
-.thumb small{position:absolute;top:12px;right:12px;font:800 10px var(--sans);letter-spacing:.14em;background:rgba(255,255,255,.22);padding:4px 8px;border-radius:999px}
+.thumb{aspect-ratio:4/5;border-radius:16px;display:flex;align-items:flex-end;padding:14px;color:#fff;font:400 24px var(--serif);position:relative;overflow:hidden;background:#2a2622}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cre:hover .thumb img{transform:scale(1.04)}
+.thumb span{position:relative;z-index:1}
+.thumb .play{position:absolute;z-index:1;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center}
+.thumb .play::before{content:"";border-left:11px solid #1D2622;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.thumb small{position:absolute;z-index:1;top:12px;right:12px;font:800 10px var(--sans);letter-spacing:.14em;background:rgba(255,255,255,.22);padding:4px 8px;border-radius:999px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stats div{background:var(--ivory);border-radius:12px;padding:9px 10px}
 .stats b{display:block;font:400 18px var(--serif)}
@@ -495,7 +500,8 @@ let cc='aw';
 function drawC(){const ads=[...D.ads[cc]].sort((a,b)=>cc==='sa'?b.atc-a.atc:b.reach-a.reach);
   const grad=cc==='sa'?['linear-gradient(135deg,#1F5B4A,#2E7D66)','linear-gradient(135deg,#2E7D66,#A9BFAE)','linear-gradient(135deg,#B48A3E,#E9C9B5)']:['linear-gradient(135deg,#C2643A,#E08A5F)','linear-gradient(135deg,#E08A5F,#E9C9B5)','linear-gradient(135deg,#B48A3E,#C2643A)'];
   $('#cards').innerHTML=ads.map((a,i)=>`<div class="card lift cre"><div class="top"><span class="rank">#${i+1} · ${cc==='sa'?'BY ADDS TO CART':'BY REACH'}</span>${i===0?'<span class="crown">TOP AD</span>':''}</div>
-   <div class="thumb" style="background:${grad[i]}"><small>${a.k.toUpperCase()}</small>${a.n}</div>
+   <div class="thumb"><img src="assets/${a.n.toLowerCase().replace(' ','-')}.jpg" alt="${a.n} creative" loading="lazy">${a.k==='Video'?'<i class="play"></i>':''}<small>${a.k.toUpperCase()}</small></div>
+   <h3 style="margin:0">${a.n}</h3>
    <div class="stats">${cc==='sa'?
      `<div><b>${a.atc}</b><span>Adds to cart</span></div><div><b>${a.lc}</b><span>Link clicks</span></div><div><b>${compact(a.reach)}</b><span>Reach</span></div>
       <div><b>${compact(a.spend,'m')}</b><span>Spend</span></div><div><b>${a.ctr.toFixed(2)}%</b><span>CTR</span></div><div><b>${compact(a.imp)}</b><span>Impressions</span></div>`:
